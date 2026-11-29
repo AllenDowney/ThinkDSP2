@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -543,7 +543,7 @@ And you can test them all at the same time because the system is linear, so simu
 We can think of this operation as a system that takes a signal as an input and produces a slightly smoother signal as an output.</p>
 <p>In this example we know what the window is, so we can compute the corresponding filter.
 But that’s not usually the case; in the next section we’ll look at an example where we don’t know the window or the filter ahead of time.</p>
-<p>Here’s a window that computes a 2-element moving average (see Section <a class="reference internal" href="#smoothing"><span class="xref myst">[smoothing]</span></a>{reference-type=“ref” reference=“smoothing”}):</p>
+<p>Here’s a window that computes a 2-element moving average (see <a class="reference internal" href="chap08.html#section-smoothing"><span class="std std-ref">the section on smoothing</span></a>):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">window_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,])</span>
@@ -611,7 +611,6 @@ We would do that by inputting an impulse and measuring the impulse response.</p>
 <p>To characterize the acoustic response of a room or open space, a simple way to generate an impulse is to pop a balloon or fire a gun.
 A gunshot puts an impulse into the system; the sound you hear is the impulse response.</p>
 <p>As an example, I’ll use a recording of a gunshot to characterize the room where the gun was fired, then use the impulse response to simulate the effect of that room on a violin recording.</p>
-<p>This example is in <code class="docutils literal notranslate"><span class="pre">chap10.ipynb</span></code>, which is in the repository for this book; you can also view it, and listen to the examples, at <a class="reference external" href="http://tinyurl.com/thinkdsp10">http://tinyurl.com/thinkdsp10</a>.</p>
 <p>Here’s the gunshot:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -655,7 +654,7 @@ Next we compute the DFT of <code class="docutils literal notranslate"><span clas
 This spectrum encodes the response of the room; for each frequency, the spectrum contains a complex number that represents an amplitude multiplier and a phase shift.
 This spectrum is called a <strong>transfer function</strong> because it contains information about how the system transfers the input to the output.</p>
 <p>Now we can simulate the effect this room would have on the sound of a violin.
-Here is the violin recording we used in Section <a class="reference internal" href="#violin"><span class="xref myst">[violin]</span></a>{reference-type=“ref” reference=“violin”}:</p>
+Here is the violin recording we used in <a class="reference internal" href="chap01.html#section-periodic-signals"><span class="std std-ref">the section on periodic signals</span></a>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;https://github.com/AllenDowney/ThinkDSP/raw/master/soln/92002__jcveliz__violin-origional.wav&#39;</span><span class="p">)</span>
@@ -869,7 +868,7 @@ Again, you can listen to it in <code class="docutils literal notranslate"><span 
 <p>And more generally,</p>
 <div class="math notranslate nohighlight">
 \[h[n] = \sum_{m=0}^{N-1} f[m] g[n-m]\]</div>
-<p>You might recognize this equation from Section <a class="reference internal" href="#convolution"><span class="xref myst">[convolution]</span></a>{reference-type=“ref” reference=“convolution”}.
+<p>You might recognize this equation from <a class="reference internal" href="chap08.html#section-convolution"><span class="std std-ref">the section on convolution</span></a>.
 It is the convolution of <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span>.
 This shows that if the input is <span class="math notranslate nohighlight">\(f\)</span> and the impulse response of the system is <span class="math notranslate nohighlight">\(g\)</span>, the output is the convolution of <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span>.</p>
 <p>In summary, there are two ways to think about the effect of a system on a signal:</p>
@@ -929,7 +928,7 @@ So we can write:</p>
 <div class="math notranslate nohighlight">
 \[(e_k \conv g)[n] = e_k[n] G[k]\]</div>
 <p>which shows that for each complex exponential, <span class="math notranslate nohighlight">\(e_k\)</span>, convolution with <span class="math notranslate nohighlight">\(g\)</span> has the effect of multiplying <span class="math notranslate nohighlight">\(e_k\)</span> by <span class="math notranslate nohighlight">\(G[k]\)</span>.
-In mathematical terms, each <span class="math notranslate nohighlight">\(e_k\)</span> is an eigenvector of this operation, and <span class="math notranslate nohighlight">\(G[k]\)</span> is the corresponding eigenvalue (see Section <a class="reference internal" href="#effdiff"><span class="xref myst">[effdiff]</span></a>{reference-type=“ref” reference=“effdiff”}).</p>
+In mathematical terms, each <span class="math notranslate nohighlight">\(e_k\)</span> is an eigenvector of this operation, and <span class="math notranslate nohighlight">\(G[k]\)</span> is the corresponding eigenvalue (see <a class="reference internal" href="chap09.html#section-differentiation"><span class="std std-ref">the section on differentiation</span></a>).</p>
 <p>Now for the second part of the proof.
 If the input signal, <span class="math notranslate nohighlight">\(f\)</span>, doesn’t happen to be a complex exponential, we can express it as a sum of complex exponentials by computing its DFT, <span class="math notranslate nohighlight">\(F\)</span>.
 For each value of <span class="math notranslate nohighlight">\(k\)</span> from 0 to <span class="math notranslate nohighlight">\(N-1\)</span>, <span class="math notranslate nohighlight">\(F[k]\)</span> is the complex magnitude of the component with frequency <span class="math notranslate nohighlight">\(k\)</span>.</p>

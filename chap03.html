@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -412,8 +412,6 @@ It also means that the frequency components they contain do not change over time
 In this chapter, we consider non-periodic signals, whose frequency components <em>do</em> change over time.
 In other words, pretty much all sound signals.</p>
 <p>This chapter also presents spectrograms, a common way to visualize non-periodic signals.</p>
-<p>The code for this chapter is in <code class="docutils literal notranslate"><span class="pre">chap03.ipynb</span></code>, which is in the repository for this book (see Section <a class="reference internal" href="#code"><span class="xref myst">[code]</span></a>{reference-type=“ref” reference=“code”}).
-You can also view it at <a class="reference external" href="http://tinyurl.com/thinkdsp03">http://tinyurl.com/thinkdsp03</a>.</p>
 <p><a class="reference external" href="https://colab.research.google.com/github/AllenDowney/ThinkDSP2/blob/main/soln/chap03.ipynb">Click here to run this notebook on Colab</a>.</p>
 <div class="cell tag_hide-cell tag_remove-print docutils container">
 <details class="admonition hide above-input">
@@ -468,7 +466,7 @@ You can also view it at <a class="reference external" href="http://tinyurl.com/t
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">thinkdsp</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">thinkdsp</span><span class="w"> </span><span class="kn">import</span> <span class="n">decorate_time</span><span class="p">,</span> <span class="n">decorate_freq</span><span class="p">,</span> <span class="n">decorate_gram</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">thinkdsp</span><span class="w"> </span><span class="kn">import</span> <span class="n">decorate</span><span class="p">,</span> <span class="n">decorate_time</span><span class="p">,</span> <span class="n">decorate_freq</span><span class="p">,</span> <span class="n">decorate_gram</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">thinkpython</span>
 
@@ -516,7 +514,7 @@ You can also view it at <a class="reference external" href="http://tinyurl.com/t
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/cf65edb6e8f8ba3ab5d89a99df99de776463ed6d02132734dfff451278920388.png" src="_images/cf65edb6e8f8ba3ab5d89a99df99de776463ed6d02132734dfff451278920388.png" />
+<img alt="_images/9b25f2b7f19b4ff1beeeb667e0fc92992e810569df27e2520946184db99a6dc9.png" src="_images/9b25f2b7f19b4ff1beeeb667e0fc92992e810569df27e2520946184db99a6dc9.png" />
 </div>
 </div>
 <p>And near the end:</p>
@@ -528,7 +526,7 @@ You can also view it at <a class="reference external" href="http://tinyurl.com/t
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9ca6a8cf41e57ada5a1cd2bcb8286bf5e8629e4f5b50791cc2728b2709e05316.png" src="_images/9ca6a8cf41e57ada5a1cd2bcb8286bf5e8629e4f5b50791cc2728b2709e05316.png" />
+<img alt="_images/5041214bd9d9d0d4e74a498d42b13999b169a1bfb6fa43152150f43a53fec56e.png" src="_images/5041214bd9d9d0d4e74a498d42b13999b169a1bfb6fa43152150f43a53fec56e.png" />
 </div>
 </div>
 <p>It’s clear that the frequency is increasing.</p>
@@ -571,7 +569,7 @@ def evaluate(self, ts):
 <p><code class="docutils literal notranslate"><span class="pre">np.diff</span></code> computes the difference between adjacent elements of <code class="docutils literal notranslate"><span class="pre">ts</span></code>, returning the length of each interval in seconds.
 If the elements of <code class="docutils literal notranslate"><span class="pre">ts</span></code> are equally spaced, the <code class="docutils literal notranslate"><span class="pre">dts</span></code> are all the same.</p>
 <p>The next step is to figure out how much the phase changes during each interval.
-In Section <a class="reference internal" href="#sigobs"><span class="xref myst">[sigobs]</span></a>{reference-type=“ref” reference=“sigobs”} we saw that when frequency is constant, the phase, <span class="math notranslate nohighlight">\(\phi\)</span>, increases linearly over time: $<span class="math notranslate nohighlight">\(\phi = 2 \pi f t\)</span><span class="math notranslate nohighlight">\( When frequency is a function of time, the *change* in phase during a short time interval, \)</span>\Delta t<span class="math notranslate nohighlight">\( is: \)</span><span class="math notranslate nohighlight">\(\Delta \phi = 2 \pi f(t) \Delta t\)</span><span class="math notranslate nohighlight">\( In Python, since `freqs` contains \)</span>f(t)$ and <code class="docutils literal notranslate"><span class="pre">dts</span></code> contains the time intervals, we can write</p>
+In <a class="reference internal" href="chap01.html#section-signal-objects"><span class="std std-ref">the section on signal objects</span></a> we saw that when frequency is constant, the phase, <span class="math notranslate nohighlight">\(\phi\)</span>, increases linearly over time: $<span class="math notranslate nohighlight">\(\phi = 2 \pi f t\)</span><span class="math notranslate nohighlight">\( When frequency is a function of time, the *change* in phase during a short time interval, \)</span>\Delta t<span class="math notranslate nohighlight">\( is: \)</span><span class="math notranslate nohighlight">\(\Delta \phi = 2 \pi f(t) \Delta t\)</span><span class="math notranslate nohighlight">\( In Python, since `freqs` contains \)</span>f(t)$ and <code class="docutils literal notranslate"><span class="pre">dts</span></code> contains the time intervals, we can write</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dphis = PI2 * freqs * dts</span>
@@ -664,7 +662,7 @@ A signal with that shape is called an <strong>exponential chirp</strong>.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/8cdca8b72a15be1d71e139838f32763e8e3cc3fcfd6ed17e6ac6139952128978.png" src="_images/8cdca8b72a15be1d71e139838f32763e8e3cc3fcfd6ed17e6ac6139952128978.png" />
+<img alt="_images/601ee6534034a5bf42ba56829d59c358b6bf07a3114ff31a93c4999d18ed0fd7.png" src="_images/601ee6534034a5bf42ba56829d59c358b6bf07a3114ff31a93c4999d18ed0fd7.png" />
 </div>
 </div>
 <p>The spectrum is approximately flat between 220 and 440 Hz, which indicates that the signal spends equal time at each frequency in this range.
@@ -697,7 +695,7 @@ Each column in the spectrogram shows the spectrum of a short segment, using colo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/1b6544173a1667c3df73f43d7c2b79db8779faa963b275df54cfb95f62e19e76.png" src="_images/1b6544173a1667c3df73f43d7c2b79db8779faa963b275df54cfb95f62e19e76.png" />
+<img alt="_images/66a5dfbb2b36a2c3b62496591e80a9c9b1fc882bc07868e49ca12db6e49751b6.png" src="_images/66a5dfbb2b36a2c3b62496591e80a9c9b1fc882bc07868e49ca12db6e49751b6.png" />
 </div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">seg_length</span></code> is the number of samples in each segment.
@@ -757,7 +755,7 @@ If the end does not connect smoothly to the beginning, the discontinuity creates
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/6cdfea2d87f76120b3e74e807e8f4bcba99b58b6c3158cc157fb891d346c69ad.png" src="_images/6cdfea2d87f76120b3e74e807e8f4bcba99b58b6c3158cc157fb891d346c69ad.png" />
+<img alt="_images/28568c1532d7565355fc414433600c38e814b271c3549ff300caa6aef6a3e8ca.png" src="_images/28568c1532d7565355fc414433600c38e814b271c3549ff300caa6aef6a3e8ca.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -769,7 +767,7 @@ If the end does not connect smoothly to the beginning, the discontinuity creates
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9ba440435b65f806c74ab133bad2fadf19412dc00c986bef5a9ee4521df29a88.png" src="_images/9ba440435b65f806c74ab133bad2fadf19412dc00c986bef5a9ee4521df29a88.png" />
+<img alt="_images/04bbb02daaae04d18d88bb140d8621d45b4ee5c6b9ae38066c6c100165ed6543.png" src="_images/04bbb02daaae04d18d88bb140d8621d45b4ee5c6b9ae38066c6c100165ed6543.png" />
 </div>
 </div>
 <p>As expected, there is a single peak at 440 Hz.</p>
@@ -785,7 +783,7 @@ With <code class="docutils literal notranslate"><span class="pre">duration</span
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/12e40390372d3092111e026c1e4aac3a7923919572b2c50654cf8bdd9cadf9ee.png" src="_images/12e40390372d3092111e026c1e4aac3a7923919572b2c50654cf8bdd9cadf9ee.png" />
+<img alt="_images/9c717fa900edea45e6c0a2d13303cd115200b9ca05c39bf6b445cda44cb9087d.png" src="_images/9c717fa900edea45e6c0a2d13303cd115200b9ca05c39bf6b445cda44cb9087d.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -797,7 +795,7 @@ With <code class="docutils literal notranslate"><span class="pre">duration</span
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9b4749e8d82e89cb02c109f76880d5de98919032d22fa77b2f98186ca61595a9.png" src="_images/9b4749e8d82e89cb02c109f76880d5de98919032d22fa77b2f98186ca61595a9.png" />
+<img alt="_images/5e192adb990399ae4524abce589f6da1e9b38268b0354558aca3fea27907ed90.png" src="_images/5e192adb990399ae4524abce589f6da1e9b38268b0354558aca3fea27907ed90.png" />
 </div>
 </div>
 <p>Again, the peak is at 440 Hz, but now there are additional components spread out from 240 to 640 Hz. This spread is called <strong>spectral leakage</strong>, because some of the energy that is actually at the fundamental frequency leaks into other frequencies.</p>
@@ -813,7 +811,7 @@ With <code class="docutils literal notranslate"><span class="pre">duration</span
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/99f7745b77216f6db41fa9d9994c93a7b078ea635fcf2be94519c52bdf0f28fb.png" src="_images/99f7745b77216f6db41fa9d9994c93a7b078ea635fcf2be94519c52bdf0f28fb.png" />
+<img alt="_images/65990381feb7d301f60ee53e897d2336c14407bd12aee66e44c78343d421775e.png" src="_images/65990381feb7d301f60ee53e897d2336c14407bd12aee66e44c78343d421775e.png" />
 </div>
 </div>
 </section>
@@ -821,14 +819,40 @@ With <code class="docutils literal notranslate"><span class="pre">duration</span
 <span id="section-windowing"></span><h2><span class="section-number">3.7. </span>Windowing<a class="headerlink" href="#windowing" title="Link to this heading">#</a></h2>
 <p>We can reduce leakage by smoothing out the discontinuity between the beginning and end of the segment, and one way to do that is <strong>windowing</strong>.</p>
 <p>A “window” is a function designed to transform a non-periodic segment into something that can pass for periodic.
-Figure <a class="reference internal" href="#fig.windowing2"><span class="xref myst">[fig.windowing2]</span></a>{reference-type=“ref” reference=“fig.windowing2”} (top) shows a segment where the end does not connect smoothly to the beginning.</p>
-<p>Figure <a class="reference internal" href="#fig.windowing2"><span class="xref myst">[fig.windowing2]</span></a>{reference-type=“ref” reference=“fig.windowing2”} (middle) shows a “Hamming window”, one of the more common window functions.
+To see how, we’ll take a segment of a sinusoid that is not an integer number of periods, and apply a Hamming window to it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">signal</span> <span class="o">=</span> <span class="n">SinSignal</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="mi">440</span><span class="p">)</span>
+<span class="n">duration</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">period</span> <span class="o">*</span> <span class="mf">10.25</span>
+<span class="n">wave1</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">make_wave</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
+<span class="n">wave2</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">make_wave</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
+<span class="n">wave2</span><span class="o">.</span><span class="n">hamming</span><span class="p">()</span>
+
+<span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hamming</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wave1</span><span class="p">))</span>
+<span class="n">hamming_window</span> <span class="o">=</span> <span class="n">thinkdsp</span><span class="o">.</span><span class="n">Wave</span><span class="p">(</span><span class="n">ys</span><span class="p">,</span> <span class="n">wave1</span><span class="o">.</span><span class="n">ts</span><span class="p">,</span> <span class="n">wave1</span><span class="o">.</span><span class="n">framerate</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">wave1</span><span class="p">,</span> <span class="n">hamming_window</span><span class="p">,</span> <span class="n">wave2</span><span class="p">]):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+    <span class="n">decorate</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">duration</span><span class="p">],</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.07</span><span class="p">,</span> <span class="mf">1.07</span><span class="p">],</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Time (s)&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8ba4daeba3d15f91efcee905aab5565937ffa091c9730a3421a10d6329374fa3.png" src="_images/8ba4daeba3d15f91efcee905aab5565937ffa091c9730a3421a10d6329374fa3.png" />
+</div>
+</div>
+<p>The top panel shows a segment where the end does not connect smoothly to the beginning.</p>
+<p>The middle panel shows a “Hamming window”, one of the more common window functions.
 No window function is perfect, but some can be shown to be optimal for different applications, and Hamming is a good, all-purpose window.</p>
-<p>Figure <a class="reference internal" href="#fig.windowing2"><span class="xref myst">[fig.windowing2]</span></a>{reference-type=“ref” reference=“fig.windowing2”} (bottom) shows the result of multiplying the window by the original signal.
+<p>The bottom panel shows the result of multiplying the window by the original signal.
 Where the window is close to 1, the signal is unchanged.
 Where the window is close to 0, the signal is attenuated.
 Because the window tapers at both ends, the end of the segment connects smoothly to the beginning.</p>
-<p>Figure <a class="reference internal" href="#fig.windowing1"><span class="xref myst">[fig.windowing1]</span></a>{reference-type=“ref” reference=“fig.windowing1”} (right) shows the spectrum of the windowed signal.
+<p>The last spectrum in the previous section shows what windowing does to the spectrum.
 Windowing has reduced leakage substantially, but not completely.</p>
 <p>Here’s what the code looks like.
 <code class="docutils literal notranslate"><span class="pre">Wave</span></code> provides <code class="docutils literal notranslate"><span class="pre">window</span></code>, which applies a Hamming window:</p>
@@ -887,8 +911,27 @@ Here is the <code class="docutils literal notranslate"><span class="pre">Wave</s
 <p><code class="docutils literal notranslate"><span class="pre">window</span></code> is a Hamming window with the same length as the segments.</p>
 <p><code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">j</span></code> are the slice indices that select segments from the wave.
 <code class="docutils literal notranslate"><span class="pre">step</span></code> is the offset between segments.
-Since <code class="docutils literal notranslate"> <span class="pre">step</span></code> is half of <code class="docutils literal notranslate"><span class="pre">seg_length</span></code>, the segments overlap by half.
-Figure <a class="reference internal" href="#fig.windowing3"><span class="xref myst">[fig.windowing3]</span></a>{reference-type=“ref” reference=“fig.windowing3”} shows what these overlapping windows look like.</p>
+Since <code class="docutils literal notranslate"><span class="pre">step</span></code> is half of <code class="docutils literal notranslate"><span class="pre">seg_length</span></code>, the segments overlap by half.
+The following figure shows what these overlapping windows look like.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">256</span>
+<span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hamming</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">start</span><span class="o">+</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">+=</span> <span class="n">n</span><span class="o">/</span><span class="mi">2</span>
+
+<span class="n">decorate</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Index&#39;</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">800</span><span class="p">],</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">],</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/54ba7ad14e69456bbe8368882733f7b123b5bdaf37ff5d4ffa13743b9bd7767c.png" src="_images/54ba7ad14e69456bbe8368882733f7b123b5bdaf37ff5d4ffa13743b9bd7767c.png" />
+</div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">spec_map</span></code> is a dictionary that maps from a timestamp to a Spectrum.</p>
 <p>Inside the while loop, we select a slice from the wave and apply the window; then we construct a Spectrum object and add it to <code class="docutils literal notranslate"><span class="pre">spec_map</span></code>.
 The nominal time of each segment, <code class="docutils literal notranslate"><span class="pre">t</span></code>, is the midpoint.</p>
@@ -948,7 +991,7 @@ In the leakage example, try replacing the Hamming window with one of the other w
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9b4749e8d82e89cb02c109f76880d5de98919032d22fa77b2f98186ca61595a9.png" src="_images/9b4749e8d82e89cb02c109f76880d5de98919032d22fa77b2f98186ca61595a9.png" />
+<img alt="_images/5e192adb990399ae4524abce589f6da1e9b38268b0354558aca3fea27907ed90.png" src="_images/5e192adb990399ae4524abce589f6da1e9b38268b0354558aca3fea27907ed90.png" />
 </div>
 </details>
 </div>
@@ -972,7 +1015,7 @@ In the leakage example, try replacing the Hamming window with one of the other w
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/126b5acd45b65708102d47873adc915c4d7436ea3b6a5fa68136d4292bfe5c58.png" src="_images/126b5acd45b65708102d47873adc915c4d7436ea3b6a5fa68136d4292bfe5c58.png" />
+<img alt="_images/2b6ec5324ce64851320e7d41173ff52d1796b0afff6626162cf6c2a55a153fed.png" src="_images/2b6ec5324ce64851320e7d41173ff52d1796b0afff6626162cf6c2a55a153fed.png" />
 </div>
 </details>
 </div>
@@ -1056,7 +1099,7 @@ The Hamming filter dissipates the least amount of energy.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9904ff8f4e3e463a4beeaa451546bce2d43e4126b738b3bf1a3cc1ff3abb0d05.png" src="_images/9904ff8f4e3e463a4beeaa451546bce2d43e4126b738b3bf1a3cc1ff3abb0d05.png" />
+<img alt="_images/d33d4dc567759208bb4b4ce90f2d9275a0321b5e1e713740831b1b7b627a90e0.png" src="_images/d33d4dc567759208bb4b4ce90f2d9275a0321b5e1e713740831b1b7b627a90e0.png" />
 </div>
 </details>
 </div>
@@ -1149,7 +1192,7 @@ This distributed energy creates some interesting sounds.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/35df2c071fae49e67e40641af673da48eac6195609b6c6960d7a69ed394bea80.png" src="_images/35df2c071fae49e67e40641af673da48eac6195609b6c6960d7a69ed394bea80.png" />
+<img alt="_images/7356e87feb6e0db459d94b182fd6c16e574e35f8e3c9291fd00ed775f6365bc1.png" src="_images/7356e87feb6e0db459d94b182fd6c16e574e35f8e3c9291fd00ed775f6365bc1.png" />
 </div>
 </details>
 </div>
@@ -1207,7 +1250,7 @@ Find or make a recording of a glissando and plot its spectrogram.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/a842d3b058ddcfbdcd122598be1fcbc077812344132a9b8d4f92aeb215bb1408.png" src="_images/a842d3b058ddcfbdcd122598be1fcbc077812344132a9b8d4f92aeb215bb1408.png" />
+<img alt="_images/8fc97d6f6ae39549c0f9e46e92a2478b3b17fbab13cff392d2ae73484923af81.png" src="_images/8fc97d6f6ae39549c0f9e46e92a2478b3b17fbab13cff392d2ae73484923af81.png" />
 </div>
 </details>
 </div>
@@ -1340,7 +1383,7 @@ Is a trombone glissando more like a linear or exponential chirp?</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/6c7bfced194e3d86f6bb5678fcb2c050b682959ab1e7d47d92402649aef284db.png" src="_images/6c7bfced194e3d86f6bb5678fcb2c050b682959ab1e7d47d92402649aef284db.png" />
+<img alt="_images/6209534d2d46b8a037c5f5d96710313a119fa6e199ec63df178dfde3e3620981.png" src="_images/6209534d2d46b8a037c5f5d96710313a119fa6e199ec63df178dfde3e3620981.png" />
 </div>
 </details>
 </div>
@@ -1398,7 +1441,7 @@ Can you identify different vowels?</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/d2d5ac4fda75f83084af61b588d46e9cdcf0b63b8b70004cddf5f844792f4e4a.png" src="_images/d2d5ac4fda75f83084af61b588d46e9cdcf0b63b8b70004cddf5f844792f4e4a.png" />
+<img alt="_images/01b5d2fa4bfbf757536322f926cc65fb7899ab531488e9e1484dfec6d989e77b.png" src="_images/01b5d2fa4bfbf757536322f926cc65fb7899ab531488e9e1484dfec6d989e77b.png" />
 </div>
 </details>
 </div>
@@ -1423,7 +1466,7 @@ For more, see <a class="reference external" href="https://en.wikipedia.org/wiki/
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/bfaeaf8a4502503349aa598cd1dfc6a5b5baeb3a4933752009d8e7bbc1d9eb8a.png" src="_images/bfaeaf8a4502503349aa598cd1dfc6a5b5baeb3a4933752009d8e7bbc1d9eb8a.png" />
+<img alt="_images/440946510aeea2b40370d738a64c4dfdd6b7c838d370a28bf947673e25dadeb6.png" src="_images/440946510aeea2b40370d738a64c4dfdd6b7c838d370a28bf947673e25dadeb6.png" />
 </div>
 </details>
 </div>
@@ -1443,7 +1486,7 @@ For more, see <a class="reference external" href="https://en.wikipedia.org/wiki/
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/502da0a5c57c6d4b4009617752d151239e6f90998389abe4acf492b70b125e5f.png" src="_images/502da0a5c57c6d4b4009617752d151239e6f90998389abe4acf492b70b125e5f.png" />
+<img alt="_images/a8d42815cd2eb3dcc422c0a08fc75a0c7bfb8dbf5ee6289b69b8806d1824f07d.png" src="_images/a8d42815cd2eb3dcc422c0a08fc75a0c7bfb8dbf5ee6289b69b8806d1824f07d.png" />
 </div>
 </details>
 </div>
@@ -1462,7 +1505,7 @@ For more, see <a class="reference external" href="https://en.wikipedia.org/wiki/
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/2b5d3e099f1df7da87aa7669f61fab846f04abe043f520908c756d7aea197b3d.png" src="_images/2b5d3e099f1df7da87aa7669f61fab846f04abe043f520908c756d7aea197b3d.png" />
+<img alt="_images/d57bfff0a00f7c1ab02827e3d2edc75be48fa32e0b78820a7ce5ca04201138ce.png" src="_images/d57bfff0a00f7c1ab02827e3d2edc75be48fa32e0b78820a7ce5ca04201138ce.png" />
 </div>
 </details>
 </div>
@@ -1481,7 +1524,7 @@ For more, see <a class="reference external" href="https://en.wikipedia.org/wiki/
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/d76bcfd7677a0e19763c5df69051ef3200713d1b1e4bc3f3f9eaee3a2848603c.png" src="_images/d76bcfd7677a0e19763c5df69051ef3200713d1b1e4bc3f3f9eaee3a2848603c.png" />
+<img alt="_images/32316cc744f284426195240d9e7343690d5482e532e2d1899a7129de11ba8357.png" src="_images/32316cc744f284426195240d9e7343690d5482e532e2d1899a7129de11ba8357.png" />
 </div>
 </details>
 </div>
@@ -1500,7 +1543,7 @@ For more, see <a class="reference external" href="https://en.wikipedia.org/wiki/
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/194a062e140f39cf994a5743416db56bb29cc89c4871a74150bf958cb27cb776.png" src="_images/194a062e140f39cf994a5743416db56bb29cc89c4871a74150bf958cb27cb776.png" />
+<img alt="_images/9e7d3d629e56efbbb71a3e0fbe7723d829df078fc5ca503a7f78c50207459473.png" src="_images/9e7d3d629e56efbbb71a3e0fbe7723d829df078fc5ca503a7f78c50207459473.png" />
 </div>
 </details>
 </div>

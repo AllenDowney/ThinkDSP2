@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -745,7 +745,7 @@ With <span class="math notranslate nohighlight">\(\beta=1.7\)</span> serial corr
 <span id="section-autocorrelation-of-periodic-signals"></span><h2><span class="section-number">5.4. </span>Autocorrelation of Periodic Signals<a class="headerlink" href="#autocorrelation-of-periodic-signals" title="Link to this heading">#</a></h2>
 <p>The autocorrelation of pink noise has interesting mathematical properties, but limited applications.
 The autocorrelation of periodic signals is more useful.</p>
-<p>As an example, I downloaded from <a class="reference internal" href="#freesound.org"><span class="xref myst">freesound.org</span></a>{.uri} a recording of someone singing a chirp; the repository for this book includes the file: <a class="reference internal" href="#28042__bcjordan__voicedownbew.wav"><span class="xref myst">28042__bcjordan__voicedownbew.wav</span></a>{.uri}.
+<p>As an example, I downloaded from <a class="reference external" href="https://freesound.org">freesound.org</a> a recording of someone singing a chirp; the repository for this book includes the file: <code class="docutils literal notranslate"><span class="pre">28042__bcjordan__voicedownbew.wav</span></code>.
 You can use the Jupyter notebook for this chapter, <code class="docutils literal notranslate"><span class="pre">chap05.ipynb</span></code>, to play it.</p>
 <p>The following figure shows the spectrogram of this wave.</p>
 <div class="cell docutils container">
@@ -1239,7 +1239,7 @@ Encapsulate this code in a function called <code class="docutils literal notrans
               </div></div>
 </details>
 </div>
-<p>I’ll use the same example from <code class="docutils literal notranslate"><span class="pre">chap05.ipynb</span></code>.
+<p>I’ll use the same example from earlier in this chapter.
 Here’s the spectrogram:</p>
 <div class="cell tag_solution tag_hide-cell docutils container">
 <details class="admonition hide above-input">
@@ -1258,7 +1258,7 @@ Here’s the spectrogram:</p>
 </div>
 </details>
 </div>
-<p>And here’s a function that encapsulates the code from Chapter 5.  In general, finding the first, highest peak in the autocorrelation function is tricky.
+<p>And here’s a function that encapsulates the code from earlier in this chapter.  In general, finding the first, highest peak in the autocorrelation function is tricky.
 I kept it simple by specifying the range of lags to search.</p>
 <div class="cell tag_solution tag_hide-cell docutils container">
 <details class="admonition hide above-input">

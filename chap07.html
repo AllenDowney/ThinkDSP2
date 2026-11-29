@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -640,7 +640,7 @@ And that brings us to the complex version of the synthesis problem: given the fr
 </div>
 </div>
 </div>
-<p>This function is almost identical to <code class="docutils literal notranslate"><span class="pre">synthesize1</span></code> in Section <a class="reference internal" href="#synth1"><span class="xref myst">[synth1]</span></a>{reference-type=“ref” reference=“synth1”}; the only difference is that I replaced <code class="docutils literal notranslate"><span class="pre">CosSignal</span></code> with <code class="docutils literal notranslate"><span class="pre">ComplexSinusoid</span></code>.</p>
+<p>This function is almost identical to <code class="docutils literal notranslate"><span class="pre">synthesize1</span></code> in <a class="reference internal" href="chap06.html#section-synthesis"><span class="std std-ref">the previous chapter</span></a>; the only difference is that I replaced <code class="docutils literal notranslate"><span class="pre">CosSignal</span></code> with <code class="docutils literal notranslate"><span class="pre">ComplexSinusoid</span></code>.</p>
 <p>Here’s an example:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -758,7 +758,7 @@ The phase offset <span class="math notranslate nohighlight">\(\phi_0 = 1.5\)</sp
 <section id="the-analysis-problem">
 <span id="section-the-analysis-problem"></span><h2><span class="section-number">7.5. </span>The Analysis Problem<a class="headerlink" href="#the-analysis-problem" title="Link to this heading">#</a></h2>
 <p>The analysis problem is the inverse of the synthesis problem: given a sequence of samples, <span class="math notranslate nohighlight">\(y\)</span>, and knowing the frequencies that make up the signal, can we compute the complex amplitudes of the components, <span class="math notranslate nohighlight">\(a\)</span>?</p>
-<p>As we saw in Section <a class="reference internal" href="#analysis"><span class="xref myst">[analysis]</span></a>{reference-type=“ref” reference=“analysis”}, we can solve this problem by forming the synthesis matrix, <span class="math notranslate nohighlight">\(M\)</span>, and solving the system of linear equations, <span class="math notranslate nohighlight">\(M a = y\)</span> for <span class="math notranslate nohighlight">\(a\)</span>.</p>
+<p>As we saw in <a class="reference internal" href="chap06.html#section-analysis"><span class="std std-ref">the previous chapter</span></a>, we can solve this problem by forming the synthesis matrix, <span class="math notranslate nohighlight">\(M\)</span>, and solving the system of linear equations, <span class="math notranslate nohighlight">\(M a = y\)</span> for <span class="math notranslate nohighlight">\(a\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">analyze1</span><span class="p">(</span><span class="n">ys</span><span class="p">,</span> <span class="n">fs</span><span class="p">,</span> <span class="n">ts</span><span class="p">):</span>
@@ -1000,9 +1000,9 @@ That is, the value at <span class="math notranslate nohighlight">\(k\)</span> is
 So the DFT is periodic, with period <span class="math notranslate nohighlight">\(N\)</span>.
 You will need this result for one of the exercises below, which asks you to implement the Fast Fourier Transform (FFT).</p>
 <p>As an aside, writing the DFT in the form of a summation provides an insight into how it works.
-If you review the diagram in Section <a class="reference internal" href="#synthesis"><span class="xref myst">[synthesis]</span></a>{reference-type=“ref” reference=“synthesis”}, you’ll see that each column of the synthesis matrix is a signal evaluated at a sequence of times.
+If you review the diagram in <a class="reference internal" href="chap06.html#section-synthesis-with-arrays"><span class="std std-ref">the previous chapter</span></a>, you’ll see that each column of the synthesis matrix is a signal evaluated at a sequence of times.
 The analysis matrix is the (conjugate) transpose of the synthesis matrix, so each <em>row</em> is a signal evaluated at a sequence of times.</p>
-<p>Therefore, each summation is the correlation of <span class="math notranslate nohighlight">\(y\)</span> with one of the signals in the array (see Section <a class="reference internal" href="#dotproduct"><span class="xref myst">[dotproduct]</span></a>{reference-type=“ref” reference=“dotproduct”}).
+<p>Therefore, each summation is the correlation of <span class="math notranslate nohighlight">\(y\)</span> with one of the signals in the array (see <a class="reference internal" href="chap05.html#section-correlation-as-dot-product"><span class="std std-ref">the section on correlation as a dot product</span></a>).
 That is, each element of the DFT is a correlation that quantifies the similarity of the wave array, <span class="math notranslate nohighlight">\(y\)</span>, and a complex exponential at a particular frequency.</p>
 </section>
 <section id="dft-of-real-signals">

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -408,8 +408,6 @@ document.write(`
 <p>In this chapter I present one of the most important and useful ideas related to signal processing: the Convolution Theorem.
 But before we can understand the Convolution Theorem, we have to understand convolution.
 I’ll start with a simple example, smoothing, and we’ll go from there.</p>
-<p>The code for this chapter is in <code class="docutils literal notranslate"><span class="pre">chap08.ipynb</span></code>, which is in the repository for this book (see Section <a class="reference internal" href="#code"><span class="xref myst">[code]</span></a>{reference-type=“ref” reference=“code”}).
-You can also view it at <a class="reference external" href="http://tinyurl.com/thinkdsp08">http://tinyurl.com/thinkdsp08</a>.</p>
 <p><a class="reference external" href="https://colab.research.google.com/github/AllenDowney/ThinkDSP2/blob/main/soln/chap08.ipynb">Click here to run this notebook on Colab</a>.</p>
 <div class="cell tag_hide-cell tag_remove-print docutils container">
 <details class="admonition hide above-input">
@@ -525,7 +523,7 @@ Smoothing removes the most extreme changes and makes it easier to see long-term 
 </div>
 </div>
 <p>Smoothing operations also apply to sound signals.
-As an example, I’ll start with a square wave at 440 Hz. As we saw in Section <a class="reference internal" href="#square"><span class="xref myst">[square]</span></a>{reference-type=“ref” reference=“square”}, the harmonics of a square wave drop off slowly, so it contains many high-frequency components.</p>
+As an example, I’ll start with a square wave at 440 Hz. As we saw in <a class="reference internal" href="chap02.html#section-square-waves"><span class="std std-ref">the section on square waves</span></a>, the harmonics of a square wave drop off slowly, so it contains many high-frequency components.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">thinkdsp</span><span class="w"> </span><span class="kn">import</span> <span class="n">SquareSignal</span>
@@ -646,7 +644,7 @@ The difference is in the index of <span class="math notranslate nohighlight">\(g
 When we use other windows, we will have to be more careful.</p>
 <p>You might wonder why convolution is defined the way it is. There are two reasons:</p>
 <ul class="simple">
-<li><p>This definition comes up naturally for several applications, especially analysis of signal-processing systems, which is the topic of Chapter <a class="reference internal" href="#systems"><span class="xref myst">[systems]</span></a>{reference-type=“ref” reference=“systems”}.</p></li>
+<li><p>This definition comes up naturally for several applications, especially analysis of signal-processing systems, which is the topic of <a class="reference internal" href="chap10.html#chapter-lti-systems"><span class="std std-ref">the chapter on LTI systems</span></a>.</p></li>
 <li><p>Also, this definition is the basis of the Convolution Theorem, coming up very soon.</p></li>
 </ul>
 </section>
@@ -692,7 +690,7 @@ In this example, it will include a few values that “wrap around”, but that�
 </div>
 </div>
 <p>The fundamental frequency is almost unchanged; the first few harmonics are attenuated, and the higher harmonics are almost eliminated.
-So smoothing has the effect of a low-pass filter, which we saw in Section <a class="reference internal" href="#spectrums"><span class="xref myst">[spectrums]</span></a>{reference-type=“ref” reference=“spectrums”} and Section <a class="reference internal" href="#pink"><span class="xref myst">[pink]</span></a>{reference-type=“ref” reference=“pink”}.</p>
+So smoothing has the effect of a low-pass filter, which we saw in <a class="reference internal" href="chap01.html#section-spectrums"><span class="std std-ref">the section on spectrums</span></a> and <a class="reference internal" href="chap04.html#section-pink-noise"><span class="std std-ref">the section on pink noise</span></a>.</p>
 <p>To see how much each component has been attenuated, we can compute the ratio of the two spectrums:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -853,7 +851,7 @@ If we slice off the bogus values, the result agrees with <code class="docutils l
 </section>
 <section id="efficient-autocorrelation">
 <span id="section-efficient-autocorrelation"></span><h2><span class="section-number">8.7. </span>Efficient Autocorrelation<a class="headerlink" href="#efficient-autocorrelation" title="Link to this heading">#</a></h2>
-<p>In Section <a class="reference internal" href="#convolution"><span class="xref myst">[convolution]</span></a>{reference-type=“ref” reference=“convolution”} I presented definitions of cross-correlation and convolution, and we saw that they are almost the same, except that in convolution the window is reversed.</p>
+<p>In <a class="reference internal" href="#section-convolution">the section on convolution</a> I presented definitions of cross-correlation and convolution, and we saw that they are almost the same, except that in convolution the window is reversed.</p>
 <p>Now that we have an efficient algorithm for convolution, we can also use it to compute cross-correlations and autocorrelations.
 Using the data from the previous section, we can compute the autocorrelation Facebook stock prices:</p>
 <div class="cell docutils container">
@@ -866,7 +864,7 @@ Using the data from the previous section, we can compute the autocorrelation Fac
 <p>With <code class="docutils literal notranslate"><span class="pre">mode='same'</span></code>, the result has the same length as <code class="docutils literal notranslate"><span class="pre">close</span></code>, corresponding to lags from <span class="math notranslate nohighlight">\(-N/2\)</span> to <span class="math notranslate nohighlight">\(N/2-1\)</span>.
 The gray line in the following figure shows the result.
 Except at <code class="docutils literal notranslate"><span class="pre">lag=0</span></code>, there are no peaks, so there is no apparent periodic behavior in this signal.
-However, the autocorrelation function drops off slowly, suggesting that this signal resembled pink noise, as we saw in Section <a class="reference internal" href="#autopink"><span class="xref myst">[autopink]</span></a>{reference-type=“ref” reference=“autopink”}.</p>
+However, the autocorrelation function drops off slowly, suggesting that this signal resembled pink noise, as we saw in <a class="reference internal" href="chap05.html#section-autocorrelation"><span class="std std-ref">the section on autocorrelation</span></a>.</p>
 <p>To compute autocorrelation using convolution, we have to zero-pad the signal to double the length.
 This trick is necessary because the FFT is based on the assumption that the signal is periodic; that is, that it wraps around from the end to the beginning.
 With time-series data like this, that assumption is invalid.
@@ -920,7 +918,7 @@ To select the valid element, we roll the results and select the first <span clas
 <img alt="_images/4870829737eb7ffd6b525c0a3de41fe273da01e2ad17922abf7637a6aef0f1ce.png" src="_images/4870829737eb7ffd6b525c0a3de41fe273da01e2ad17922abf7637a6aef0f1ce.png" />
 </div>
 </div>
-<p>Notice that the correlations in the earlier figure are large numbers; we could normalize them (between -1 and 1) as shown in Section <a class="reference internal" href="#correlate"><span class="xref myst">[correlate]</span></a>{reference-type=“ref” reference=“correlate”}.</p>
+<p>Notice that the correlations in the earlier figure are large numbers; we could normalize them (between -1 and 1) as shown in <a class="reference internal" href="chap05.html#section-using-numpy"><span class="std std-ref">the section on using NumPy to compute correlations</span></a>.</p>
 <p>The strategy we used here for auto-correlation also works for cross-correlation.
 Again, you have to prepare the signals by flipping one and padding both, and then you have to trim the invalid parts of the result.
 This padding and trimming is a nuisance, but that’s why libraries like NumPy provide functions to do it for you.</p>
